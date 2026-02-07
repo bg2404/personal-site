@@ -108,10 +108,13 @@ const HeroSection = () => {
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background">
       {/* === BACKGROUND === */}
 
-      {/* Single centered gradient orb behind the name */}
+      {/* Single centered gradient orb behind the name — pinned to 40% from top for visual center */}
       <motion.div
-        className="absolute w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] rounded-full opacity-25 sm:opacity-30 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+        className="absolute w-[260px] h-[260px] sm:w-[420px] sm:h-[420px] md:w-[500px] md:h-[500px] rounded-full opacity-25 sm:opacity-30"
         style={{
+          left: "50%",
+          top: "40%",
+          transform: "translate(-50%, -50%)",
           background: "radial-gradient(circle, hsl(217 91% 60%), hsl(263 70% 58%) 50%, transparent 70%)",
         }}
         animate={{
