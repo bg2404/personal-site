@@ -35,12 +35,13 @@ const AnimatedMetric = ({ text }: { text: string }) => {
     const suffix = text.substring((match.index || 0) + match[1].length);
     const duration = 1500;
     const startTime = Date.now();
+    const startValue = 1000;
 
     const animate = () => {
       const elapsed = Date.now() - startTime;
       const progress = Math.min(elapsed / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.floor(eased * target);
+      const current = Math.floor(startValue - eased * (startValue - target));
       setDisplay(`${prefix}${current}${suffix}`);
       if (progress < 1) requestAnimationFrame(animate);
     };
