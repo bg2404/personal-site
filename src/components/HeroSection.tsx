@@ -108,20 +108,6 @@ const HeroSection = () => {
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background">
       {/* === BACKGROUND === */}
 
-      {/* Single centered gradient orb behind the name — pinned to 40% from top for visual center */}
-      <motion.div
-        className="absolute w-[260px] h-[260px] sm:w-[420px] sm:h-[420px] md:w-[500px] md:h-[500px] rounded-full opacity-25 sm:opacity-30"
-        style={{
-          left: "50%",
-          top: "40%",
-          transform: "translate(-50%, -50%)",
-          background: "radial-gradient(circle, hsl(217 91% 60%), hsl(263 70% 58%) 50%, transparent 70%)",
-        }}
-        animate={{
-          scale: [1, 1.15, 0.95, 1.1, 1],
-        }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-      />
 
       {/* Grid pattern */}
       <div
@@ -189,26 +175,38 @@ const HeroSection = () => {
             <Sparkles size={14} className="text-primary" />
           </motion.div>
 
-          {/* Name */}
-          <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-5 tracking-tight leading-[1.05]">
-            <motion.span
-              className="inline-block text-foreground"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.4, duration: 0.8 }}
-            >
-              {personalInfo.name.split(" ")[0]}
-            </motion.span>
-            <br />
-            <motion.span
-              className="inline-block text-gradient"
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.6, duration: 0.8 }}
-            >
-              {personalInfo.name.split(" ").slice(1).join(" ")}
-            </motion.span>
-          </h1>
+          {/* Name with orb centered behind it */}
+          <div className="relative">
+            <motion.div
+              className="absolute w-[260px] h-[260px] sm:w-[420px] sm:h-[420px] md:w-[500px] md:h-[500px] rounded-full opacity-25 sm:opacity-30 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+              style={{
+                background: "radial-gradient(circle, hsl(217 91% 60%), hsl(263 70% 58%) 50%, transparent 70%)",
+              }}
+              animate={{
+                scale: [1, 1.15, 0.95, 1.1, 1],
+              }}
+              transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <h1 className="relative font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-5 tracking-tight leading-[1.05]">
+              <motion.span
+                className="inline-block text-foreground"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.4, duration: 0.8 }}
+              >
+                {personalInfo.name.split(" ")[0]}
+              </motion.span>
+              <br />
+              <motion.span
+                className="inline-block text-gradient"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.6, duration: 0.8 }}
+              >
+                {personalInfo.name.split(" ").slice(1).join(" ")}
+              </motion.span>
+            </h1>
+          </div>
 
           {/* Typing animation */}
           <div className="h-10 sm:h-12 flex items-center justify-center mb-8">
