@@ -108,9 +108,9 @@ const HeroSection = () => {
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background">
       {/* === BACKGROUND === */}
 
-      {/* Large animated gradient orbs — high visibility */}
+      {/* Animated gradient orbs — responsive sizes */}
       <motion.div
-        className="absolute w-[500px] h-[500px] rounded-full opacity-30"
+        className="absolute w-[280px] h-[280px] sm:w-[500px] sm:h-[500px] rounded-full opacity-20 sm:opacity-30"
         style={{
           top: "-10%",
           left: "-5%",
@@ -124,7 +124,7 @@ const HeroSection = () => {
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
-        className="absolute w-[450px] h-[450px] rounded-full opacity-25"
+        className="absolute w-[240px] h-[240px] sm:w-[450px] sm:h-[450px] rounded-full opacity-15 sm:opacity-25"
         style={{
           top: "-5%",
           right: "-8%",
@@ -137,8 +137,9 @@ const HeroSection = () => {
         }}
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
       />
+      {/* Third orb — hidden on mobile to reduce clutter */}
       <motion.div
-        className="absolute w-[400px] h-[400px] rounded-full opacity-20"
+        className="absolute hidden sm:block w-[400px] h-[400px] rounded-full opacity-20"
         style={{
           bottom: "5%",
           left: "10%",
@@ -151,8 +152,9 @@ const HeroSection = () => {
         }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
       />
+      {/* Fourth orb — hidden on mobile */}
       <motion.div
-        className="absolute w-[350px] h-[350px] rounded-full opacity-20"
+        className="absolute hidden sm:block w-[350px] h-[350px] rounded-full opacity-20"
         style={{
           bottom: "10%",
           right: "5%",
@@ -165,8 +167,9 @@ const HeroSection = () => {
         }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
       />
+      {/* Center orb — hidden on mobile */}
       <motion.div
-        className="absolute w-[300px] h-[300px] rounded-full opacity-15"
+        className="absolute hidden sm:block w-[300px] h-[300px] rounded-full opacity-15"
         style={{
           top: "40%",
           left: "40%",
