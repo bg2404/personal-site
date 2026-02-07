@@ -176,23 +176,30 @@ const HeroSection = () => {
           </motion.div>
 
           {/* Name with orb centered behind it */}
-          <div className="relative inline-block">
-            <motion.div
-              className="absolute rounded-full opacity-25 sm:opacity-30 pointer-events-none"
+          <div className="relative">
+            {/* Orb - use a positioning wrapper so framer-motion scale doesn't clobber translate */}
+            <div
+              className="absolute pointer-events-none"
               style={{
                 width: "clamp(260px, 50vw, 500px)",
                 height: "clamp(260px, 50vw, 500px)",
                 left: "50%",
                 top: "50%",
                 transform: "translate(-50%, -55%)",
-                background: "radial-gradient(circle, hsl(217 91% 60%), hsl(263 70% 58%) 50%, transparent 70%)",
               }}
-              animate={{
-                scale: [1, 1.15, 0.95, 1.1, 1],
-              }}
-              transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <h1 className="relative font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-5 tracking-tight leading-[1.05]">
+            >
+              <motion.div
+                className="w-full h-full rounded-full opacity-25 sm:opacity-30"
+                style={{
+                  background: "radial-gradient(circle, hsl(217 91% 60%), hsl(263 70% 58%) 50%, transparent 70%)",
+                }}
+                animate={{
+                  scale: [1, 1.15, 0.95, 1.1, 1],
+                }}
+                transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+              />
+            </div>
+            <h1 className="relative font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-5 tracking-tight leading-[1.05] text-center">
               <motion.span
                 className="inline-block text-foreground"
                 initial={{ opacity: 0, x: -20 }}
