@@ -108,79 +108,16 @@ const HeroSection = () => {
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background">
       {/* === BACKGROUND === */}
 
-      {/* Animated gradient orbs — responsive sizes */}
+      {/* Single centered gradient orb behind the name */}
       <motion.div
-        className="absolute w-[280px] h-[280px] sm:w-[500px] sm:h-[500px] rounded-full opacity-20 sm:opacity-30"
+        className="absolute w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] rounded-full opacity-25 sm:opacity-30 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
         style={{
-          top: "-10%",
-          left: "-5%",
-          background: "radial-gradient(circle, hsl(217 91% 60%), transparent 70%)",
+          background: "radial-gradient(circle, hsl(217 91% 60%), hsl(263 70% 58%) 50%, transparent 70%)",
         }}
         animate={{
-          x: [0, 80, -20, 60, 0],
-          y: [0, 60, -30, 40, 0],
-          scale: [1, 1.2, 0.9, 1.15, 1],
-        }}
-        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="absolute w-[240px] h-[240px] sm:w-[450px] sm:h-[450px] rounded-full opacity-15 sm:opacity-25"
-        style={{
-          top: "-5%",
-          right: "-8%",
-          background: "radial-gradient(circle, hsl(263 70% 58%), transparent 70%)",
-        }}
-        animate={{
-          x: [0, -60, 30, -50, 0],
-          y: [0, 50, -20, 70, 0],
           scale: [1, 1.15, 0.95, 1.1, 1],
         }}
-        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-      />
-      {/* Third orb — hidden on mobile to reduce clutter */}
-      <motion.div
-        className="absolute hidden sm:block w-[400px] h-[400px] rounded-full opacity-20"
-        style={{
-          bottom: "5%",
-          left: "10%",
-          background: "radial-gradient(circle, hsl(263 70% 58%), transparent 70%)",
-        }}
-        animate={{
-          x: [0, 50, -40, 30, 0],
-          y: [0, -40, 20, -60, 0],
-          scale: [1, 1.1, 1.2, 0.95, 1],
-        }}
-        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-      />
-      {/* Fourth orb — hidden on mobile */}
-      <motion.div
-        className="absolute hidden sm:block w-[350px] h-[350px] rounded-full opacity-20"
-        style={{
-          bottom: "10%",
-          right: "5%",
-          background: "radial-gradient(circle, hsl(217 91% 60%), transparent 70%)",
-        }}
-        animate={{
-          x: [0, -30, 50, -40, 0],
-          y: [0, -50, 30, -20, 0],
-          scale: [1.1, 0.95, 1.2, 1, 1.1],
-        }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-      />
-      {/* Center orb — hidden on mobile */}
-      <motion.div
-        className="absolute hidden sm:block w-[300px] h-[300px] rounded-full opacity-15"
-        style={{
-          top: "40%",
-          left: "40%",
-          background: "radial-gradient(circle, hsl(217 91% 60%), hsl(263 70% 58%), transparent 70%)",
-        }}
-        animate={{
-          x: [0, 40, -60, 20, 0],
-          y: [0, -30, 50, -40, 0],
-          scale: [0.9, 1.2, 1, 1.15, 0.9],
-        }}
-        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
       />
 
       {/* Grid pattern */}
