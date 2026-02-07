@@ -153,7 +153,7 @@ const HeroSection = () => {
       />
 
       {/* === CONTENT === */}
-      <div className="container relative mx-auto px-6 max-w-5xl text-center flex-1 flex flex-col items-center justify-center" style={{ zIndex: 10 }}>
+      <div className="container relative mx-auto px-4 sm:px-6 max-w-5xl text-center flex-1 flex flex-col items-center justify-center" style={{ zIndex: 10 }}>
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
@@ -161,7 +161,7 @@ const HeroSection = () => {
         >
           {/* Status badge */}
           <motion.div
-            className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-primary/20 bg-card/80 backdrop-blur-md text-sm text-foreground mb-10 glow-sm"
+            className="inline-flex items-center gap-2 sm:gap-2.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border border-primary/20 bg-card/80 backdrop-blur-md text-xs sm:text-sm text-foreground mb-8 sm:mb-10 glow-sm"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
@@ -199,7 +199,7 @@ const HeroSection = () => {
                 transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
               />
             </div>
-            <h1 className="relative font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-5 tracking-tight leading-[1.05] text-center">
+            <h1 className="relative font-serif text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-5 tracking-tight leading-[1.05] text-center">
               <motion.span
                 className="inline-block text-foreground"
                 initial={{ opacity: 0, x: -20 }}
@@ -221,8 +221,8 @@ const HeroSection = () => {
           </div>
 
           {/* Typing animation */}
-          <div className="h-10 sm:h-12 flex items-center justify-center mb-8">
-            <span className="text-lg sm:text-xl md:text-2xl text-muted-foreground font-medium font-mono">
+          <div className="h-8 sm:h-12 flex items-center justify-center mb-6 sm:mb-8">
+            <span className="text-sm sm:text-xl md:text-2xl text-muted-foreground font-medium font-mono">
               {typedText}
             </span>
             <motion.span
@@ -233,7 +233,7 @@ const HeroSection = () => {
           </div>
 
           <motion.p
-            className="text-base sm:text-lg text-muted-foreground/80 max-w-xl mx-auto mb-12 leading-relaxed"
+            className="text-sm sm:text-lg text-muted-foreground/80 max-w-xl mx-auto mb-8 sm:mb-12 leading-relaxed"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8 }}
@@ -244,7 +244,7 @@ const HeroSection = () => {
 
           {/* CTAs */}
           <motion.div
-            className="flex items-center justify-center gap-4 mb-8"
+            className="flex items-center justify-center gap-2 sm:gap-4 mb-8 flex-wrap"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1 }}
@@ -253,31 +253,31 @@ const HeroSection = () => {
               href={personalInfo.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group p-3.5 rounded-full border border-border bg-card/50 backdrop-blur-sm hover:border-primary/50 hover:text-primary transition-all duration-300"
+              className="group p-2.5 sm:p-3.5 rounded-full border border-border bg-card/50 backdrop-blur-sm hover:border-primary/50 hover:text-primary transition-all duration-300"
               aria-label="GitHub"
             >
-              <Github size={20} className="group-hover:scale-110 transition-transform" />
+              <Github size={18} className="sm:w-5 sm:h-5 group-hover:scale-110 transition-transform" />
             </a>
             <a
               href={personalInfo.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="group p-3.5 rounded-full border border-border bg-card/50 backdrop-blur-sm hover:border-primary/50 hover:text-primary transition-all duration-300"
+              className="group p-2.5 sm:p-3.5 rounded-full border border-border bg-card/50 backdrop-blur-sm hover:border-primary/50 hover:text-primary transition-all duration-300"
               aria-label="LinkedIn"
             >
-              <Linkedin size={20} className="group-hover:scale-110 transition-transform" />
+              <Linkedin size={18} className="sm:w-5 sm:h-5 group-hover:scale-110 transition-transform" />
             </a>
             <a
               href={`mailto:${personalInfo.email}`}
-              className="group p-3.5 rounded-full border border-border bg-card/50 backdrop-blur-sm hover:border-primary/50 hover:text-primary transition-all duration-300"
+              className="group p-2.5 sm:p-3.5 rounded-full border border-border bg-card/50 backdrop-blur-sm hover:border-primary/50 hover:text-primary transition-all duration-300"
               aria-label="Email"
             >
-              <Mail size={20} className="group-hover:scale-110 transition-transform" />
+              <Mail size={18} className="sm:w-5 sm:h-5 group-hover:scale-110 transition-transform" />
             </a>
 
-            <div className="w-px h-10 bg-border mx-1" />
+            <div className="w-px h-8 sm:h-10 bg-border mx-0.5 sm:mx-1" />
 
-            <Button asChild size="lg" className="gap-2.5 rounded-full px-7 glow-sm hover:glow-md transition-shadow duration-500 bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-primary-foreground border-0">
+            <Button asChild size="default" className="gap-2 sm:gap-2.5 rounded-full px-5 sm:px-7 text-sm sm:text-base glow-sm hover:glow-md transition-shadow duration-500 bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-primary-foreground border-0">
               <a href={personalInfo.resumeUrl} download>
                 <Download size={16} />
                 Resume
@@ -311,7 +311,7 @@ const HeroSection = () => {
                   <stat.icon size={18} />
                 </div>
                 <div className="text-center sm:text-left">
-                  <p className="text-sm font-bold text-foreground">{stat.label}</p>
+                  <p className="text-xs sm:text-sm font-bold text-foreground">{stat.label}</p>
                   <p className="text-xs text-muted-foreground hidden sm:block">{stat.sublabel}</p>
                 </div>
               </motion.div>
