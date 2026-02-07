@@ -9,14 +9,14 @@ const FloatingOrb = ({
   size,
   x,
   y,
-  gradient,
+  color,
   duration = 10,
 }: {
   delay: number;
   size: number;
   x: string;
   y: string;
-  gradient: string;
+  color: string;
   duration?: number;
 }) => (
   <motion.div
@@ -26,14 +26,13 @@ const FloatingOrb = ({
       height: size,
       left: x,
       top: y,
-      background: gradient,
-      filter: `blur(${Math.max(size * 0.4, 40)}px)`,
+      background: color,
+      filter: `blur(${Math.min(size * 0.35, 80)}px)`,
     }}
     animate={{
-      y: [0, -40, 10, -20, 0],
-      x: [0, 20, -10, 25, 0],
-      scale: [1, 1.15, 0.95, 1.1, 1],
-      opacity: [0.4, 0.6, 0.35, 0.55, 0.4],
+      y: [0, -35, 15, -25, 0],
+      x: [0, 20, -15, 25, 0],
+      scale: [1, 1.2, 0.9, 1.15, 1],
     }}
     transition={{
       duration,
@@ -46,16 +45,20 @@ const FloatingOrb = ({
 
 const Particle = ({ delay, x, size }: { delay: number; x: string; size: number }) => (
   <motion.div
-    className="absolute rounded-full bg-primary/30"
-    style={{ width: size, height: size, left: x, bottom: "-5%" }}
+    className="absolute rounded-full"
+    style={{
+      width: size,
+      height: size,
+      left: x,
+      bottom: "0%",
+      background: "hsl(var(--primary))",
+    }}
     animate={{
-      y: [0, -800],
-      x: [0, Math.random() > 0.5 ? 30 : -30],
-      opacity: [0, 0.6, 0.4, 0],
-      scale: [0.5, 1, 0.8, 0.3],
+      y: [0, -700],
+      opacity: [0, 0.7, 0.5, 0],
     }}
     transition={{
-      duration: 8 + Math.random() * 6,
+      duration: 7 + Math.random() * 5,
       delay,
       repeat: Infinity,
       ease: "easeOut",
@@ -78,88 +81,78 @@ const HeroSection = () => {
 
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background">
-      {/* === LAYERED BACKGROUND === */}
+      {/* === BACKGROUND LAYERS === */}
 
-      {/* Base animated gradient mesh */}
+      {/* Layer 1: Large colored blobs — these are the most visible */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <FloatingOrb delay={0} size={400} x="-5%" y="0%" duration={13} color="hsl(var(--primary) / 0.18)" />
+        <FloatingOrb delay={2} size={350} x="65%" y="-10%" duration={15} color="hsl(var(--accent) / 0.15)" />
+        <FloatingOrb delay={4} size={280} x="60%" y="50%" duration={11} color="hsl(var(--primary) / 0.12)" />
+        <FloatingOrb delay={1} size={320} x="-10%" y="45%" duration={14} color="hsl(var(--accent) / 0.13)" />
+        <FloatingOrb delay={3} size={200} x="35%" y="65%" duration={10} color="hsl(var(--primary) / 0.1)" />
+        <FloatingOrb delay={5} size={300} x="20%" y="-15%" duration={16} color="hsl(var(--accent) / 0.1)" />
+        <FloatingOrb delay={6} size={180} x="80%" y="35%" duration={9} color="hsl(var(--primary) / 0.14)" />
+      </div>
+
+      {/* Layer 2: Mesh gradient overlay that pulses */}
       <motion.div
-        className="absolute inset-0"
-        animate={{
-          background: [
-            "radial-gradient(ellipse 80% 60% at 20% 40%, hsl(var(--primary) / 0.12) 0%, transparent 70%), radial-gradient(ellipse 60% 80% at 80% 20%, hsl(var(--accent) / 0.1) 0%, transparent 70%), radial-gradient(ellipse 70% 50% at 50% 80%, hsl(var(--primary) / 0.08) 0%, transparent 70%)",
-            "radial-gradient(ellipse 80% 60% at 60% 30%, hsl(var(--accent) / 0.12) 0%, transparent 70%), radial-gradient(ellipse 60% 80% at 20% 70%, hsl(var(--primary) / 0.1) 0%, transparent 70%), radial-gradient(ellipse 70% 50% at 80% 60%, hsl(var(--accent) / 0.08) 0%, transparent 70%)",
-            "radial-gradient(ellipse 80% 60% at 40% 60%, hsl(var(--primary) / 0.12) 0%, transparent 70%), radial-gradient(ellipse 60% 80% at 70% 40%, hsl(var(--accent) / 0.1) 0%, transparent 70%), radial-gradient(ellipse 70% 50% at 30% 20%, hsl(var(--primary) / 0.08) 0%, transparent 70%)",
-          ],
-        }}
-        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-      />
-
-      {/* Spotlight effect following center */}
-      <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: "radial-gradient(circle 500px at 50% 45%, hsl(var(--primary) / 0.06), transparent 70%)",
+          background: "radial-gradient(ellipse 80% 60% at 30% 40%, hsl(var(--primary) / 0.08), transparent 70%), radial-gradient(ellipse 60% 80% at 75% 25%, hsl(var(--accent) / 0.06), transparent 70%)",
         }}
+        animate={{ opacity: [0.6, 1, 0.6] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      {/* Grid pattern */}
+      {/* Layer 3: Grid pattern */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-[0.035]"
+        className="absolute inset-0 pointer-events-none opacity-[0.04]"
         style={{
           backgroundImage: `linear-gradient(hsl(var(--foreground)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)`,
           backgroundSize: "60px 60px",
         }}
       />
 
-      {/* Dot grid overlay */}
+      {/* Layer 4: Dot overlay */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-[0.04]"
+        className="absolute inset-0 pointer-events-none opacity-[0.05]"
         style={{
-          backgroundImage: `radial-gradient(circle 1px, hsl(var(--primary)) 1px, transparent 1px)`,
-          backgroundSize: "30px 30px",
+          backgroundImage: `radial-gradient(circle 1.5px, hsl(var(--primary) / 0.5) 1px, transparent 1px)`,
+          backgroundSize: "32px 32px",
         }}
       />
 
-      {/* Noise texture */}
+      {/* Layer 5: Noise */}
       <div className="absolute inset-0 bg-noise pointer-events-none" />
 
-      {/* Edge vignette */}
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/80" />
-      <div className="absolute inset-0 bg-gradient-to-r from-background/30 via-transparent to-background/30" />
-
-      {/* Floating gradient orbs */}
+      {/* Layer 6: Rising particles */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <FloatingOrb delay={0} size={350} x="-5%" y="5%" duration={12} gradient="radial-gradient(circle, hsl(var(--primary) / 0.25), hsl(var(--primary) / 0.05) 50%, transparent 70%)" />
-        <FloatingOrb delay={2} size={300} x="70%" y="-5%" duration={14} gradient="radial-gradient(circle, hsl(var(--accent) / 0.2), hsl(var(--accent) / 0.05) 50%, transparent 70%)" />
-        <FloatingOrb delay={4} size={220} x="65%" y="55%" duration={11} gradient="radial-gradient(circle, hsl(var(--primary) / 0.18), transparent 60%)" />
-        <FloatingOrb delay={1} size={280} x="-8%" y="50%" duration={13} gradient="radial-gradient(circle, hsl(var(--accent) / 0.15), transparent 60%)" />
-        <FloatingOrb delay={3} size={180} x="40%" y="70%" duration={10} gradient="radial-gradient(circle, hsl(var(--primary) / 0.12), transparent 60%)" />
-        <FloatingOrb delay={5} size={250} x="25%" y="-10%" duration={15} gradient="radial-gradient(circle, hsl(var(--accent) / 0.12), hsl(var(--primary) / 0.05) 50%, transparent 70%)" />
-        <FloatingOrb delay={6} size={160} x="85%" y="40%" duration={9} gradient="radial-gradient(circle, hsl(var(--primary) / 0.15), transparent 60%)" />
+        <Particle delay={0} x="12%" size={3} />
+        <Particle delay={1.2} x="28%" size={2} />
+        <Particle delay={2.5} x="48%" size={4} />
+        <Particle delay={0.6} x="62%" size={3} />
+        <Particle delay={1.8} x="78%" size={2} />
+        <Particle delay={3.5} x="38%" size={3} />
+        <Particle delay={4.2} x="72%" size={2} />
+        <Particle delay={5} x="22%" size={3} />
+        <Particle delay={2} x="55%" size={2} />
+        <Particle delay={6} x="88%" size={3} />
       </div>
 
-      {/* Rising particles */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <Particle delay={0} x="15%" size={3} />
-        <Particle delay={1.5} x="30%" size={2} />
-        <Particle delay={3} x="50%" size={4} />
-        <Particle delay={0.8} x="65%" size={2} />
-        <Particle delay={2.2} x="80%" size={3} />
-        <Particle delay={4} x="40%" size={2} />
-        <Particle delay={5.5} x="70%" size={3} />
-        <Particle delay={1} x="25%" size={2} />
-        <Particle delay={3.5} x="55%" size={3} />
-        <Particle delay={6} x="85%" size={2} />
-      </div>
-
-      {/* Horizontal gradient streak */}
+      {/* Layer 7: Animated horizontal line */}
       <motion.div
-        className="absolute top-1/3 left-0 right-0 h-px pointer-events-none"
+        className="absolute left-0 right-0 h-[2px] pointer-events-none"
         style={{
-          background: "linear-gradient(90deg, transparent 0%, hsl(var(--primary) / 0.15) 20%, hsl(var(--accent) / 0.1) 50%, hsl(var(--primary) / 0.15) 80%, transparent 100%)",
+          top: "35%",
+          background: "linear-gradient(90deg, transparent 0%, hsl(var(--primary) / 0.2) 20%, hsl(var(--accent) / 0.15) 50%, hsl(var(--primary) / 0.2) 80%, transparent 100%)",
         }}
-        animate={{ opacity: [0.3, 0.7, 0.3] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+        animate={{ opacity: [0.2, 0.6, 0.2] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       />
+
+      {/* Layer 8: Edge vignette */}
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/70 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-r from-background/40 via-transparent to-background/40 pointer-events-none" />
 
       {/* === CONTENT === */}
       <div className="container relative z-10 mx-auto px-6 max-w-5xl text-center flex-1 flex flex-col items-center justify-center">
