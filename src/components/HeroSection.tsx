@@ -1,70 +1,95 @@
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Github, Linkedin, Mail, Download, ArrowDown, Code2, Award, Building2, Sparkles } from "lucide-react";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { personalInfo } from "@/data/resume";
 import { Button } from "@/components/ui/button";
 
-const FloatingOrb = ({
-  delay,
-  size,
-  x,
-  y,
-  color,
-  duration = 10,
-}: {
-  delay: number;
-  size: number;
-  x: string;
-  y: string;
-  color: string;
-  duration?: number;
-}) => (
-  <motion.div
-    className="absolute rounded-full"
-    style={{
-      width: size,
-      height: size,
-      left: x,
-      top: y,
-      background: color,
-      filter: `blur(${Math.min(size * 0.35, 80)}px)`,
-    }}
-    animate={{
-      y: [0, -35, 15, -25, 0],
-      x: [0, 20, -15, 25, 0],
-      scale: [1, 1.2, 0.9, 1.15, 1],
-    }}
-    transition={{
-      duration,
-      delay,
-      repeat: Infinity,
-      ease: "easeInOut",
-    }}
-  />
-);
+/**
+ * Canvas-based particle system for reliable, visible animation
+ */
+const ParticleCanvas = () => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
-const Particle = ({ delay, x, size }: { delay: number; x: string; size: number }) => (
-  <motion.div
-    className="absolute rounded-full"
-    style={{
-      width: size,
-      height: size,
-      left: x,
-      bottom: "0%",
-      background: "hsl(var(--primary))",
-    }}
-    animate={{
-      y: [0, -700],
-      opacity: [0, 0.7, 0.5, 0],
-    }}
-    transition={{
-      duration: 7 + Math.random() * 5,
-      delay,
-      repeat: Infinity,
-      ease: "easeOut",
-    }}
-  />
-);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let animId: number;
+    const dpr = window.devicePixelRatio || 1;
+
+    const resize = () => {
+      canvas.width = canvas.offsetWidth * dpr;
+      canvas.height = canvas.offsetHeight * dpr;
+      ctx.scale(dpr, dpr);
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    interface Particle {
+      x: number;
+      y: number;
+      size: number;
+      speedY: number;
+      speedX: number;
+      opacity: number;
+      hue: number;
+    }
+
+    const particles: Particle[] = [];
+    const COUNT = 40;
+
+    for (let i = 0; i < COUNT; i++) {
+      particles.push({
+        x: Math.random() * canvas.offsetWidth,
+        y: Math.random() * canvas.offsetHeight,
+        size: Math.random() * 3 + 1,
+        speedY: -(Math.random() * 0.5 + 0.15),
+        speedX: (Math.random() - 0.5) * 0.3,
+        opacity: Math.random() * 0.5 + 0.2,
+        hue: Math.random() > 0.5 ? 217 : 263, // primary or accent
+      });
+    }
+
+    const draw = () => {
+      ctx.clearRect(0, 0, canvas.offsetWidth, canvas.offsetHeight);
+
+      for (const p of particles) {
+        p.y += p.speedY;
+        p.x += p.speedX;
+
+        if (p.y < -10) {
+          p.y = canvas.offsetHeight + 10;
+          p.x = Math.random() * canvas.offsetWidth;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${p.hue}, 80%, 60%, ${p.opacity})`;
+        ctx.fill();
+      }
+
+      animId = requestAnimationFrame(draw);
+    };
+
+    draw();
+
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 w-full h-full pointer-events-none"
+      style={{ zIndex: 1 }}
+    />
+  );
+};
 
 const quickStats = [
   { icon: Building2, label: "3+ Companies", sublabel: "Google, D.E. Shaw, Nutanix" },
@@ -81,81 +106,125 @@ const HeroSection = () => {
 
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background">
-      {/* === BACKGROUND LAYERS === */}
+      {/* === BACKGROUND === */}
 
-      {/* Layer 1: Large colored blobs — these are the most visible */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <FloatingOrb delay={0} size={400} x="-5%" y="0%" duration={13} color="hsl(var(--primary) / 0.18)" />
-        <FloatingOrb delay={2} size={350} x="65%" y="-10%" duration={15} color="hsl(var(--accent) / 0.15)" />
-        <FloatingOrb delay={4} size={280} x="60%" y="50%" duration={11} color="hsl(var(--primary) / 0.12)" />
-        <FloatingOrb delay={1} size={320} x="-10%" y="45%" duration={14} color="hsl(var(--accent) / 0.13)" />
-        <FloatingOrb delay={3} size={200} x="35%" y="65%" duration={10} color="hsl(var(--primary) / 0.1)" />
-        <FloatingOrb delay={5} size={300} x="20%" y="-15%" duration={16} color="hsl(var(--accent) / 0.1)" />
-        <FloatingOrb delay={6} size={180} x="80%" y="35%" duration={9} color="hsl(var(--primary) / 0.14)" />
-      </div>
-
-      {/* Layer 2: Mesh gradient overlay that pulses */}
+      {/* Large animated gradient orbs — high visibility */}
       <motion.div
+        className="absolute w-[500px] h-[500px] rounded-full opacity-30"
+        style={{
+          top: "-10%",
+          left: "-5%",
+          background: "radial-gradient(circle, hsl(217 91% 60%), transparent 70%)",
+        }}
+        animate={{
+          x: [0, 80, -20, 60, 0],
+          y: [0, 60, -30, 40, 0],
+          scale: [1, 1.2, 0.9, 1.15, 1],
+        }}
+        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        className="absolute w-[450px] h-[450px] rounded-full opacity-25"
+        style={{
+          top: "-5%",
+          right: "-8%",
+          background: "radial-gradient(circle, hsl(263 70% 58%), transparent 70%)",
+        }}
+        animate={{
+          x: [0, -60, 30, -50, 0],
+          y: [0, 50, -20, 70, 0],
+          scale: [1, 1.15, 0.95, 1.1, 1],
+        }}
+        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        className="absolute w-[400px] h-[400px] rounded-full opacity-20"
+        style={{
+          bottom: "5%",
+          left: "10%",
+          background: "radial-gradient(circle, hsl(263 70% 58%), transparent 70%)",
+        }}
+        animate={{
+          x: [0, 50, -40, 30, 0],
+          y: [0, -40, 20, -60, 0],
+          scale: [1, 1.1, 1.2, 0.95, 1],
+        }}
+        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        className="absolute w-[350px] h-[350px] rounded-full opacity-20"
+        style={{
+          bottom: "10%",
+          right: "5%",
+          background: "radial-gradient(circle, hsl(217 91% 60%), transparent 70%)",
+        }}
+        animate={{
+          x: [0, -30, 50, -40, 0],
+          y: [0, -50, 30, -20, 0],
+          scale: [1.1, 0.95, 1.2, 1, 1.1],
+        }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        className="absolute w-[300px] h-[300px] rounded-full opacity-15"
+        style={{
+          top: "40%",
+          left: "40%",
+          background: "radial-gradient(circle, hsl(217 91% 60%), hsl(263 70% 58%), transparent 70%)",
+        }}
+        animate={{
+          x: [0, 40, -60, 20, 0],
+          y: [0, -30, 50, -40, 0],
+          scale: [0.9, 1.2, 1, 1.15, 0.9],
+        }}
+        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+      />
+
+      {/* Grid pattern */}
+      <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse 80% 60% at 30% 40%, hsl(var(--primary) / 0.08), transparent 70%), radial-gradient(ellipse 60% 80% at 75% 25%, hsl(var(--accent) / 0.06), transparent 70%)",
-        }}
-        animate={{ opacity: [0.6, 1, 0.6] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-      />
-
-      {/* Layer 3: Grid pattern */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.04]"
-        style={{
-          backgroundImage: `linear-gradient(hsl(var(--foreground)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)`,
+          opacity: 0.04,
+          backgroundImage: `linear-gradient(hsl(222 20% 10%) 1px, transparent 1px), linear-gradient(90deg, hsl(222 20% 10%) 1px, transparent 1px)`,
           backgroundSize: "60px 60px",
+          zIndex: 2,
         }}
       />
 
-      {/* Layer 4: Dot overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.05]"
-        style={{
-          backgroundImage: `radial-gradient(circle 1.5px, hsl(var(--primary) / 0.5) 1px, transparent 1px)`,
-          backgroundSize: "32px 32px",
-        }}
-      />
+      {/* Canvas particles */}
+      <ParticleCanvas />
 
-      {/* Layer 5: Noise */}
-      <div className="absolute inset-0 bg-noise pointer-events-none" />
-
-      {/* Layer 6: Rising particles */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <Particle delay={0} x="12%" size={3} />
-        <Particle delay={1.2} x="28%" size={2} />
-        <Particle delay={2.5} x="48%" size={4} />
-        <Particle delay={0.6} x="62%" size={3} />
-        <Particle delay={1.8} x="78%" size={2} />
-        <Particle delay={3.5} x="38%" size={3} />
-        <Particle delay={4.2} x="72%" size={2} />
-        <Particle delay={5} x="22%" size={3} />
-        <Particle delay={2} x="55%" size={2} />
-        <Particle delay={6} x="88%" size={3} />
-      </div>
-
-      {/* Layer 7: Animated horizontal line */}
+      {/* Animated gradient line */}
       <motion.div
-        className="absolute left-0 right-0 h-[2px] pointer-events-none"
+        className="absolute left-0 right-0 pointer-events-none"
         style={{
-          top: "35%",
-          background: "linear-gradient(90deg, transparent 0%, hsl(var(--primary) / 0.2) 20%, hsl(var(--accent) / 0.15) 50%, hsl(var(--primary) / 0.2) 80%, transparent 100%)",
+          top: "33%",
+          height: 2,
+          background: "linear-gradient(90deg, transparent 0%, hsl(217 91% 60% / 0.3) 20%, hsl(263 70% 58% / 0.25) 50%, hsl(217 91% 60% / 0.3) 80%, transparent 100%)",
+          zIndex: 2,
         }}
-        animate={{ opacity: [0.2, 0.6, 0.2] }}
+        animate={{ opacity: [0.3, 0.8, 0.3] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      {/* Layer 8: Edge vignette */}
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/70 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-r from-background/40 via-transparent to-background/40 pointer-events-none" />
+      {/* Soft top/bottom fade only — NO full vignette that kills effects */}
+      <div
+        className="absolute inset-x-0 top-0 h-32 pointer-events-none"
+        style={{
+          background: "linear-gradient(to bottom, hsl(220 20% 97%), transparent)",
+          zIndex: 3,
+        }}
+      />
+      <div
+        className="absolute inset-x-0 bottom-0 h-24 pointer-events-none"
+        style={{
+          background: "linear-gradient(to top, hsl(220 20% 97%), transparent)",
+          zIndex: 3,
+        }}
+      />
 
       {/* === CONTENT === */}
-      <div className="container relative z-10 mx-auto px-6 max-w-5xl text-center flex-1 flex flex-col items-center justify-center">
+      <div className="container relative mx-auto px-6 max-w-5xl text-center flex-1 flex flex-col items-center justify-center" style={{ zIndex: 10 }}>
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
@@ -163,7 +232,7 @@ const HeroSection = () => {
         >
           {/* Status badge */}
           <motion.div
-            className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-primary/20 bg-primary/5 backdrop-blur-md text-sm text-foreground mb-10 glow-sm"
+            className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-primary/20 bg-card/80 backdrop-blur-md text-sm text-foreground mb-10 glow-sm"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
@@ -267,7 +336,8 @@ const HeroSection = () => {
 
       {/* Bottom stats bar */}
       <motion.div
-        className="relative z-10 w-full border-t border-primary/10 bg-card/60 backdrop-blur-xl"
+        className="relative w-full border-t border-primary/10 bg-card/60 backdrop-blur-xl"
+        style={{ zIndex: 10 }}
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.2, duration: 0.8 }}
@@ -300,7 +370,8 @@ const HeroSection = () => {
       {/* Scroll indicator */}
       <motion.button
         onClick={scrollToAbout}
-        className="absolute bottom-24 left-1/2 -translate-x-1/2 text-primary/70 hover:text-primary transition-colors z-10"
+        className="absolute bottom-24 left-1/2 -translate-x-1/2 text-primary/70 hover:text-primary transition-colors"
+        style={{ zIndex: 10 }}
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
         aria-label="Scroll to about"
