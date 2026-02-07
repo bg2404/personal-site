@@ -31,15 +31,18 @@ const Navbar = () => {
   }, [location]);
 
   const handleNavClick = (href: string) => {
-    setIsMobileOpen(false);
     if (href.startsWith("#")) {
+      setIsMobileOpen(false);
       if (location.pathname !== "/") {
         navigate("/");
         setTimeout(() => {
           document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-        }, 100);
+        }, 300);
       } else {
-        document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+        // Delay scroll slightly so mobile menu closes first
+        setTimeout(() => {
+          document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+        }, 100);
       }
     }
   };
