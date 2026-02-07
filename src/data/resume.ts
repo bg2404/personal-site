@@ -5,10 +5,10 @@ export const personalInfo = {
     "Competitive Programmer",
     "CS from IIT Guwahati",
   ],
-  email: "bhaskergoel@example.com",
-  github: "https://github.com/bhaskergoel",
-  linkedin: "https://linkedin.com/in/bhaskergoel",
-  resumeUrl: "/resume.pdf",
+  email: "bhasker2000goel@gmail.com",
+  github: "https://github.com/bg2404",
+  linkedin: "https://linkedin.com/in/bhasker-goel/",
+  resumeUrl: "https://drive.google.com/file/d/1TcRnvgYUcsyn4Ih2gtfiryJtJ1Virz3V/view?usp=drive_link",
   about:
     "I'm a Software Engineer at Google with a passion for building scalable systems and solving complex algorithmic challenges. With a strong foundation in Computer Science from IIT Guwahati and experience across top-tier tech companies, I bring a blend of theoretical depth and practical engineering expertise to every project I take on.",
 };
@@ -123,6 +123,7 @@ export interface Achievement {
   title: string;
   metric: string;
   description: string;
+  startValue?: number;
 }
 
 export const achievements: Achievement[] = [
@@ -130,31 +131,37 @@ export const achievements: Achievement[] = [
     title: "ICPC Amritapuri Regional",
     metric: "AIR 50",
     description: "All India Rank 50 in ICPC Amritapuri Regional",
+    startValue: 1000,
   },
   {
     title: "Google Hash Code",
     metric: "Top 5%",
     description: "Ranked in the top 5% globally",
+    startValue: 100,
   },
   {
     title: "Google Kickstart",
     metric: "Top 3%",
     description: "Consistently ranked in top percentiles",
+    startValue: 100,
   },
   {
     title: "Google Code Jam",
     metric: "Round 3",
     description: "Advanced to Round 3",
+    startValue: 3,
   },
   {
     title: "JEE Advanced",
     metric: "AIR 469",
     description: "All India Rank 469 among 200,000+ candidates",
+    startValue: 10000,
   },
   {
     title: "KVPY",
     metric: "AIR 218",
     description: "Kishore Vaigyanik Protsahan Yojana scholar",
+    startValue: 1000,
   },
   {
     title: "NTSE",

@@ -16,7 +16,7 @@ const gradientPairs = [
   "from-accent/15 to-emerald-500/10",
 ];
 
-const AnimatedMetric = ({ text }: { text: string }) => {
+const AnimatedMetric = ({ text, startValue = 1000 }: { text: string; startValue?: number }) => {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true });
   const [display, setDisplay] = useState(text);
@@ -35,7 +35,7 @@ const AnimatedMetric = ({ text }: { text: string }) => {
     const suffix = text.substring((match.index || 0) + match[1].length);
     const duration = 1500;
     const startTime = Date.now();
-    const startValue = 1000;
+
 
     const animate = () => {
       const elapsed = Date.now() - startTime;
@@ -47,7 +47,7 @@ const AnimatedMetric = ({ text }: { text: string }) => {
     };
 
     requestAnimationFrame(animate);
-  }, [isInView, text]);
+  }, [isInView, text, startValue]);
 
   return <span ref={ref}>{display}</span>;
 };
@@ -115,7 +115,7 @@ const AchievementsSection = () => {
                     <Icon size={20} />
                   </div>
                   <p className="text-2xl font-bold text-foreground mb-1 leading-tight">
-                    <AnimatedMetric text={achievement.metric} />
+                    <AnimatedMetric text={achievement.metric} startValue={achievement.startValue} />
                   </p>
                   <p className="text-sm font-semibold text-foreground mb-1">
                     {achievement.title}

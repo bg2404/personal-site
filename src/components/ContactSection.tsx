@@ -38,8 +38,8 @@ const contactSchema = z.object({
 type ContactFormData = z.infer<typeof contactSchema>;
 
 const socials = [
-  { icon: Github, href: personalInfo.github, label: "GitHub", username: "@bhaskergoel", gradient: "from-primary/10 to-accent/5" },
-  { icon: Linkedin, href: personalInfo.linkedin, label: "LinkedIn", username: "in/bhaskergoel", gradient: "from-accent/10 to-primary/5" },
+  { icon: Github, href: personalInfo.github, label: "GitHub", username: "@bg2404", gradient: "from-primary/10 to-accent/5" },
+  { icon: Linkedin, href: personalInfo.linkedin, label: "LinkedIn", username: "in/bhasker-goel", gradient: "from-accent/10 to-primary/5" },
   { icon: Mail, href: `mailto:${personalInfo.email}`, label: "Email", username: personalInfo.email, gradient: "from-blue-500/10 to-primary/5" },
 ];
 
