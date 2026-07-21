@@ -1,0 +1,4 @@
+# Vercel runs the install itself from package.json.
+node_modules
+dist
+.DS_Store

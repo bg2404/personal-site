@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/tic-tac-toe",
+      "destination": "https://infinite-tic-tac-toe-alpha.vercel.app/tic-tac-toe"
+    },
+    {
+      "source": "/tic-tac-toe/:path*",
+      "destination": "https://infinite-tic-tac-toe-alpha.vercel.app/tic-tac-toe/:path*"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}
