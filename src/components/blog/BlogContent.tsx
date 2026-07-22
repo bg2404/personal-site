@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { FIGURES } from "./TicTacToeFigures";
 
 /**
@@ -47,15 +48,24 @@ function inline(text: string): ReactNode[] {
     }
     const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
     if (link) {
-      const external = /^https?:/.test(link[2]);
+      const [, text, href] = link;
+      const cls = "text-primary underline underline-offset-2 hover:no-underline";
+      // Internal paths go through the router so they don't reload the app.
+      if (href.startsWith("/")) {
+        return (
+          <Link key={i} to={href} className={cls}>
+            {text}
+          </Link>
+        );
+      }
       return (
         <a
           key={i}
-          href={link[2]}
-          className="text-primary underline underline-offset-2 hover:no-underline"
-          {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+          href={href}
+          className={cls}
+          {...(/^https?:/.test(href) ? { target: "_blank", rel: "noreferrer" } : {})}
         >
-          {link[1]}
+          {text}
         </a>
       );
     }

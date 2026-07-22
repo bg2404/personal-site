@@ -40,6 +40,16 @@ export function lineOf(cells: readonly number[]): readonly number[] | null {
   return LINES.find((l) => l[0] === s[0] && l[1] === s[1] && l[2] === s[2]) ?? null;
 }
 
+/**
+ * Whether `cell` can legally be played in `pos`. Callers taking moves from
+ * user input must check this: playing an occupied square would push a
+ * duplicate into the owner's mark list and silently corrupt the position.
+ */
+export function isLegalMove(pos: Position, cell: number): boolean {
+  if (!Number.isInteger(cell) || cell < 0 || cell > 8) return false;
+  return !pos.X.includes(cell) && !pos.O.includes(cell);
+}
+
 export function step(pos: Position, cell: number): { pos: Position; win: readonly number[] | null } {
   const own = [...pos[pos.turn], cell];
   if (own.length > 3) own.shift();
