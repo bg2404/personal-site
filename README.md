@@ -1,73 +1,83 @@
-# Welcome to your Lovable project
+# bhaskergoel.com
 
-## Project info
+Personal site and blog — a single-page React app: résumé sections on the
+landing page, a blog at `/blog`, and an interactive playground at
+`/tic-tac-toe-lab`.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
-
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Built with Vite, TypeScript, React, Tailwind and shadcn/ui.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
 npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm run dev        # dev server on :8080
+npm run build      # production build
+npm test           # vitest
+npm run lint
+npx tsc --noEmit -p tsconfig.app.json
 ```
 
-**Edit a file directly in GitHub**
+## Content
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Résumé content (experience, projects, skills, achievements) lives in
+[`src/data/resume.ts`](src/data/resume.ts). Posts live in
+[`src/data/blog-posts.ts`](src/data/blog-posts.ts) — there is no CMS and no
+markdown pipeline; a post is an object whose `content` is an array of blocks.
 
-**Use GitHub Codespaces**
+[`BlogContent.tsx`](src/components/blog/BlogContent.tsx) renders those blocks.
+Each string in the array is one block:
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+| Block | Renders as |
+| --- | --- |
+| `## Heading` | section heading |
+| `### Heading` | sub-heading |
+| `> text` | pull quote |
+| `\| a \| b \|` | table (first row is the header; `\|---\|` separators are dropped) |
+| `:::figure-name` | a registered interactive figure |
+| anything else | paragraph |
 
-## What technologies are used for this project?
+Inline: `**bold**`, `*italic*`, `` `code` `` and `[links](/path)`. Internal
+links go through the router; external ones open in a new tab.
 
-This project is built with:
+Figures are registered in the `FIGURES` map at the bottom of
+[`TicTacToeFigures.tsx`](src/components/blog/TicTacToeFigures.tsx), keyed by the
+name used after `:::`. An unknown name renders nothing rather than throwing.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## The tic-tac-toe playground
 
-## How can I deploy this project?
+`/tic-tac-toe-lab` ([`src/pages/TicTacToeLab.tsx`](src/pages/TicTacToeLab.tsx))
+is a playground over a complete solution of the vanishing-mark tic-tac-toe
+variant from [bg2404/infinite-tic-tac-toe](https://github.com/bg2404/infinite-tic-tac-toe).
+Every legal move is labelled with its exact value — a forced win in *n* plies,
+a forced loss, or an infinite game.
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+It solves the game at runtime rather than loading a precomputed table, so it
+cannot drift from the write-up.
+[`ttt-solver.ts`](src/components/blog/ttt-solver.ts) is a port of the study's
+retrograde-analysis solver;
+[`ttt-engine.ts`](src/components/blog/ttt-engine.ts) holds the rules, and every
+board diagram in the post is replayed through it from a move list rather than
+drawn by hand.
 
-## Can I connect a custom domain to my Lovable project?
+[`src/test/ttt-solver.test.ts`](src/test/ttt-solver.test.ts) pins the port to
+the numbers the post quotes — the census of the state space, the 13-ply forced
+win, all nine opening verdicts, the 8-ply draw cycle. If the solver ever
+disagrees with the write-up, those fail.
 
-Yes, you can!
+Two things to know before changing the playground:
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- Positions are built by playing moves, not by placing marks freely. The
+  solver only knows positions reachable from an empty board, so free placement
+  would produce states with no defined value.
+- Moves must be resolved against the latest state inside the state updater.
+  Two clicks landing in one React batch would otherwise both resolve against
+  the pre-click board and append an occupied square, silently corrupting the
+  position. `isLegalMove` guards that boundary.
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Deployment
+
+Deployed on Vercel; pushing to `main` ships. [`vercel.json`](vercel.json) holds
+the SPA fallback and the rewrite that proxies `/tic-tac-toe` to the game's own
+Vercel project — that path is served from a different repository, so changing
+it means changing both.
+
+This project was scaffolded with Lovable, and `lovable-tagger` still runs in
+development builds (see [`vite.config.ts`](vite.config.ts)).

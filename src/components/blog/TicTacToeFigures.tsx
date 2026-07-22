@@ -2,14 +2,13 @@ import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react";
 import {
   CELL_NAMES,
-  EMPTY,
-  cellState,
   positionKey,
   replay,
   type Frame,
-  type Player,
   type Position,
 } from "./ttt-engine";
+import { Board, Figure } from "./TicTacToeBoard";
+import TicTacToeLab from "./TicTacToeLab";
 
 /**
  * Figures for the "solving infinite tic-tac-toe" post. Every diagram is
@@ -20,100 +19,6 @@ import {
 // ---------------------------------------------------------------------------
 // Shared pieces
 // ---------------------------------------------------------------------------
-
-const markColor = (p: Player) =>
-  p === "X" ? "text-primary" : "text-accent";
-
-interface BoardProps {
-  pos: Position;
-  lastMove?: number | null;
-  win?: readonly number[] | null;
-  /** Cells to call out, e.g. the only move that holds a draw. */
-  mark?: readonly number[];
-  size?: "sm" | "md";
-  onCell?: (cell: number) => void;
-  selected?: number | null;
-}
-
-function Board({
-  pos,
-  lastMove = null,
-  win = null,
-  mark = [],
-  size = "md",
-  onCell,
-  selected = null,
-}: BoardProps) {
-  const box = size === "sm" ? "w-[132px]" : "w-[192px]";
-  const text = size === "sm" ? "text-lg" : "text-2xl";
-
-  return (
-    <div className={`${box} grid grid-cols-3 gap-1.5 shrink-0`}>
-      {Array.from({ length: 9 }, (_, cell) => {
-        const { owner, vanishing } = cellState(pos, cell);
-        const inWin = win?.includes(cell) ?? false;
-        const isMarked = mark.includes(cell);
-        const isSelected = selected === cell;
-        const interactive = Boolean(onCell);
-
-        const Tag = interactive ? "button" : "div";
-        return (
-          <Tag
-            key={cell}
-            {...(interactive
-              ? {
-                  type: "button" as const,
-                  onClick: () => onCell?.(cell),
-                  "aria-label": `${CELL_NAMES[cell]}${owner ? `, ${owner}` : ", empty"}`,
-                  "aria-pressed": isSelected,
-                }
-              : {})}
-            className={[
-              "aspect-square rounded-lg flex items-center justify-center font-semibold transition-all duration-200",
-              text,
-              inWin
-                ? "bg-primary/15 ring-2 ring-primary"
-                : isSelected
-                  ? "bg-primary/10 ring-2 ring-primary/60"
-                  : isMarked
-                    ? "bg-accent/10 ring-2 ring-accent/50"
-                    : "bg-muted/60",
-              lastMove === cell && !inWin ? "ring-2 ring-foreground/20" : "",
-              interactive ? "hover:bg-muted cursor-pointer" : "",
-            ].join(" ")}
-          >
-            <span
-              className={[
-                owner ? markColor(owner) : "text-muted-foreground/35",
-                vanishing ? "opacity-30" : "",
-                "transition-opacity duration-300",
-              ].join(" ")}
-            >
-              {owner ?? (isMarked ? "·" : "")}
-            </span>
-          </Tag>
-        );
-      })}
-    </div>
-  );
-}
-
-function Figure({
-  caption,
-  children,
-}: {
-  caption: React.ReactNode;
-  children: React.ReactNode;
-}) {
-  return (
-    <figure className="my-10 rounded-xl border border-border bg-card p-5 sm:p-6">
-      {children}
-      <figcaption className="mt-5 border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">
-        {caption}
-      </figcaption>
-    </figure>
-  );
-}
 
 /** Prev / play / next transport shared by the replay figures. */
 function Transport({
@@ -268,8 +173,7 @@ export function OpeningVerdicts() {
       caption={
         <>
           Every one of X's nine opening moves, coloured by its exact value. Click a
-          square to see O's position after it. Verdicts come from a complete
-          retrograde solve of all 116,074 reachable positions.
+          square to see O's position after it.
         </>
       }
     >
@@ -468,10 +372,10 @@ export function DrawCycleReplay() {
     <Figure
       caption={
         <>
-          After 1.Xb2 (centre) and O's only correct reply, best play closes into a{" "}
-          {period}-ply loop: the position after ply {firstSeenAt} returns exactly at
-          ply {firstSeenAt + period}, and repeats forever. This is what "draw" means
-          in a game whose board never fills.
+          After 1.Xb2 (centre) and O's only correct reply, best play closes into a
+          repeating loop {period} plies long: the position after ply {firstSeenAt}{" "}
+          returns exactly at ply {firstSeenAt + period}, and repeats forever. This is
+          what "draw" means in a game whose board never fills.
         </>
       }
     >
@@ -689,10 +593,25 @@ export function PositionCensus() {
   );
 }
 
+export function Playground() {
+  return (
+    <Figure
+      caption={
+        <>
+          Every empty square is labelled with the exact value of playing there.
+        </>
+      }
+    >
+      <TicTacToeLab />
+    </Figure>
+  );
+}
+
 export const FIGURES: Record<string, () => JSX.Element> = {
   "ttt-openings": OpeningVerdicts,
   "ttt-forced-win": ForcedWinReplay,
   "ttt-draw-cycle": DrawCycleReplay,
   "ttt-depth-chart": DepthChart,
   "ttt-census": PositionCensus,
+  "ttt-lab": Playground,
 };
