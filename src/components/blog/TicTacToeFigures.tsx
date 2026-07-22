@@ -173,8 +173,7 @@ export function OpeningVerdicts() {
       caption={
         <>
           Every one of X's nine opening moves, coloured by its exact value. Click a
-          square to see O's position after it. Verdicts come from a complete
-          retrograde solve of all 116,074 reachable positions.
+          square to see O's position after it.
         </>
       }
     >
@@ -373,10 +372,10 @@ export function DrawCycleReplay() {
     <Figure
       caption={
         <>
-          After 1.Xb2 (centre) and O's only correct reply, best play closes into a{" "}
-          {period}-ply loop: the position after ply {firstSeenAt} returns exactly at
-          ply {firstSeenAt + period}, and repeats forever. This is what "draw" means
-          in a game whose board never fills.
+          After 1.Xb2 (centre) and O's only correct reply, best play closes into a
+          repeating loop {period} plies long: the position after ply {firstSeenAt}{" "}
+          returns exactly at ply {firstSeenAt + period}, and repeats forever. This is
+          what "draw" means in a game whose board never fills.
         </>
       }
     >
@@ -599,9 +598,6 @@ export function Playground() {
     <Figure
       caption={
         <>
-          The playground runs the same retrograde solve described above — all
-          116,074 positions, solved in your browser rather than loaded from a
-          precomputed file, so it cannot disagree with the rest of this post.
           Every empty square is labelled with the exact value of playing there.
         </>
       }

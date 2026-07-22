@@ -218,7 +218,7 @@ export default function TicTacToeLab() {
             <div className="space-y-3">
               <div className="h-16 animate-pulse rounded-lg bg-muted" />
               <p className="text-xs text-muted-foreground">
-                Solving all 116,074 positions in your browser…
+                Solving all 116,074 positions…
               </p>
             </div>
           ) : (

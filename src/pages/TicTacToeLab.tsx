@@ -38,9 +38,7 @@ const TicTacToeLabPage = () => (
           <p className="mb-10 text-sm leading-relaxed text-muted-foreground">
             Each player keeps at most three marks; placing a fourth removes their
             oldest, before the win is checked. The board never fills, so a game
-            either ends in a line or runs forever. Positions are built by playing
-            moves rather than placing marks freely, because only positions
-            reachable from an empty board have a defined value.
+            either ends in a line or runs forever.
           </p>
 
           <div className="rounded-xl border border-border bg-card p-5 sm:p-6">
@@ -48,9 +46,7 @@ const TicTacToeLabPage = () => (
           </div>
 
           <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
-            The retrograde solve runs in your browser — all 116,074 reachable
-            positions, computed on load rather than shipped as a table. The
-            reasoning behind it is in{" "}
+            The reasoning behind it is in{" "}
             <Link
               to="/blog/solving-infinite-tic-tac-toe"
               className="text-primary underline underline-offset-2 hover:no-underline"
