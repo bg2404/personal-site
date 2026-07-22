@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, Calendar, Clock } from "lucide-react";
 import { blogPosts } from "@/data/blog-posts";
 import { Badge } from "@/components/ui/badge";
+import BlogContent from "@/components/blog/BlogContent";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -86,31 +87,11 @@ const BlogPost = () => {
           </motion.div>
 
           <motion.div
-            className="prose-content space-y-5"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            {post.content.map((block, index) => {
-              if (block.startsWith("## ")) {
-                return (
-                  <h2
-                    key={index}
-                    className="font-serif text-2xl font-bold text-foreground mt-10 mb-4"
-                  >
-                    {block.replace("## ", "")}
-                  </h2>
-                );
-              }
-              return (
-                <p
-                  key={index}
-                  className="text-base leading-relaxed text-muted-foreground"
-                >
-                  {block}
-                </p>
-              );
-            })}
+            <BlogContent content={post.content} />
           </motion.div>
         </article>
       </main>
