@@ -1,8 +1,8 @@
 # bhaskergoel.com
 
 Personal site and blog — a single-page React app: résumé sections on the
-landing page, a blog at `/blog`, and an interactive playground at
-`/tic-tac-toe-lab`.
+landing page and a blog at `/blog`, including posts that carry interactive
+figures.
 
 Built with Vite, TypeScript, React, Tailwind and shadcn/ui.
 
@@ -43,11 +43,12 @@ name used after `:::`. An unknown name renders nothing rather than throwing.
 
 ## The tic-tac-toe playground
 
-`/tic-tac-toe-lab` ([`src/pages/TicTacToeLab.tsx`](src/pages/TicTacToeLab.tsx))
-is a playground over a complete solution of the vanishing-mark tic-tac-toe
-variant from [bg2404/infinite-tic-tac-toe](https://github.com/bg2404/infinite-tic-tac-toe).
+[`TicTacToeLab.tsx`](src/components/blog/TicTacToeLab.tsx) is a playground over
+a complete solution of the vanishing-mark tic-tac-toe variant from
+[bg2404/infinite-tic-tac-toe](https://github.com/bg2404/infinite-tic-tac-toe).
 Every legal move is labelled with its exact value — a forced win in *n* plies,
-a forced loss, or an infinite game.
+a forced loss, or an infinite game. It is embedded in the solving-infinite
+post as the `:::ttt-lab` figure; there is no standalone route for it.
 
 It solves the game at runtime rather than loading a precomputed table, so it
 cannot drift from the write-up.

@@ -598,7 +598,8 @@ export function Playground() {
     <Figure
       caption={
         <>
-          Every empty square is labelled with the exact value of playing there.
+          These are exact values, not an engine's evaluation — the same solve as
+          every figure above.
         </>
       }
     >
