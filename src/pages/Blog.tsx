@@ -20,45 +20,11 @@ const Blog = () => {
             <h1 className="font-serif text-4xl sm:text-5xl font-bold text-foreground mb-4">
               Blog
             </h1>
-            <p className="text-lg text-muted-foreground mb-8">
+            <p className="text-lg text-muted-foreground mb-14">
               Thoughts on engineering, competitive programming, and career
               growth.
             </p>
 
-            <Link
-              to="/tic-tac-toe-lab"
-              className="group mb-14 flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:border-primary/30 hover:shadow-md"
-            >
-              <span className="grid shrink-0 grid-cols-3 gap-0.5" aria-hidden>
-                {["X", "", "O", "", "X", "", "O", "", "X"].map((m, i) => (
-                  <span
-                    key={i}
-                    className={`flex h-4 w-4 items-center justify-center rounded-[3px] text-[9px] font-bold ${
-                      m === "X"
-                        ? "bg-primary/15 text-primary"
-                        : m === "O"
-                          ? "bg-accent/15 text-accent"
-                          : "bg-muted"
-                    } ${i === 0 ? "opacity-30" : ""}`}
-                  >
-                    {m}
-                  </span>
-                ))}
-              </span>
-              <span className="min-w-0">
-                <span className="flex items-center gap-1.5 text-sm font-semibold text-foreground group-hover:text-primary">
-                  Interactive — Infinite Tic-Tac-Toe, solved
-                  <ArrowRight
-                    size={14}
-                    className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5"
-                  />
-                </span>
-                <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
-                  A playground over the complete solution. Every move labelled
-                  with its exact value — forced win, forced loss, or infinite game.
-                </span>
-              </span>
-            </Link>
           </motion.div>
 
           <div className="space-y-10">
