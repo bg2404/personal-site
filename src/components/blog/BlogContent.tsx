@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { FIGURES } from "./TicTacToeFigures";
+import { QUANTUM_FIGURES } from "./QuantumFigures";
 
 /**
  * Renders a post's content blocks.
@@ -19,6 +20,7 @@ import { FIGURES } from "./TicTacToeFigures";
 
 // Bold must precede italic in the alternation, or "**x**" matches as italic.
 const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
+const headingId = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function inline(text: string): ReactNode[] {
   return text.split(INLINE).filter(Boolean).map((part, i) => {
@@ -51,7 +53,7 @@ function inline(text: string): ReactNode[] {
       const [, text, href] = link;
       const cls = "text-primary underline underline-offset-2 hover:no-underline";
       // Internal paths go through the router so they don't reload the app.
-      if (href.startsWith("/")) {
+      if (href.startsWith("/") && !href.startsWith("/research/")) {
         return (
           <Link key={i} to={href} className={cls}>
             {text}
@@ -131,7 +133,8 @@ export default function BlogContent({ content }: { content: string[] }) {
     <div className="prose-content space-y-5">
       {content.map((block, index) => {
         if (block.startsWith(":::")) {
-          const Figure = FIGURES[block.slice(3).trim()];
+          const name = block.slice(3).trim();
+          const Figure = FIGURES[name] ?? QUANTUM_FIGURES[name];
           return Figure ? <Figure key={index} /> : null;
         }
 
@@ -139,7 +142,8 @@ export default function BlogContent({ content }: { content: string[] }) {
           return (
             <h2
               key={index}
-              className="font-serif text-2xl font-bold text-foreground mt-10 mb-4"
+              id={headingId(block.slice(3))}
+              className="font-serif text-2xl font-bold text-foreground mt-10 mb-4 scroll-mt-24"
             >
               {block.slice(3)}
             </h2>
@@ -150,7 +154,8 @@ export default function BlogContent({ content }: { content: string[] }) {
           return (
             <h3
               key={index}
-              className="font-serif text-lg font-bold text-foreground mt-8 mb-3"
+              id={headingId(block.slice(4))}
+              className="font-serif text-lg font-bold text-foreground mt-8 mb-3 scroll-mt-24"
             >
               {block.slice(4)}
             </h3>
