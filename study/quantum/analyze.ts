@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { createInitialQuantumSnapshot, resolveCollapse, type QuantumSnapshot as State } from '../../src/components/blog/quantum-engine';
 import { quantumChildren, makeQuantumSolver, type QuantumAction as Action } from '../../src/components/blog/quantum-analysis';
 
-const children = (s: State): [Action, State][] => quantumChildren(s).map(({action,state}) => [action,state]);
 let rng=20260923;
 const random=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296;};
 const pick=<T,>(xs:T[])=>xs[Math.floor(random()*xs.length)];
@@ -77,7 +76,7 @@ for(let game=0;game<result.games;game++) {
         if(values[0]!==values[1]&&winners.every(w=>!w))save('quietChoice',history,s,{values});
       }
     }
-    const [a,next]=pick(children(s));history.push(a);s=next;
+    const {action,state}=pick(quantumChildren(s));history.push(action);s=state;
   }
   assert(s.moveNumber <= 9 && history.length <= 13, 'Finite-game bound violated');
   result.winners[s.winner!]++;result.lengths[s.moveNumber]=(result.lengths[s.moveNumber]||0)+1;
