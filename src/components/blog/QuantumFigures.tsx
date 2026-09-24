@@ -23,7 +23,7 @@ const CELL_CENTERS = Array.from({ length: 9 }, (_, cell) => ({
 }));
 
 const playerColor = (player: Player) =>
-  player === "X" ? "text-primary" : "text-accent";
+  player === "X" ? "text-blue-700 dark:text-blue-300" : "text-violet-700 dark:text-violet-300";
 
 function actionLabel(action: QuantumAction, before: QuantumSnapshot) {
   if (typeof action === "number" && before.pending) {
@@ -42,7 +42,10 @@ function snapshotDescription(snapshot: QuantumSnapshot) {
     (mark) =>
       `${mark.player} subscript ${mark.id} is spooky between cells ${mark.cells[0] + 1} and ${mark.cells[1] + 1}`,
   );
-  return [...classical, ...spooky].join("; ") || "Empty board";
+  const pending = snapshot.pending
+    ? [`${snapshot.pending.chooser} chooses the collapse of cells ${snapshot.pending.componentCells.map(cell => cell + 1).join(", ")}`]
+    : [];
+  return [...classical, ...spooky, ...pending].join("; ") || "Empty board";
 }
 
 function QuantumBoard({
@@ -71,10 +74,10 @@ function QuantumBoard({
             className={[
               "relative aspect-square rounded-lg border border-border/60 bg-muted/55 p-1.5",
               "flex items-center justify-center",
-              pending.has(cell) ? "ring-2 ring-amber-500/55" : "",
+              pending.has(cell) ? "ring-2 ring-amber-700 dark:ring-amber-400" : "",
             ].join(" ")}
           >
-            <span className="absolute left-1.5 top-1 text-[9px] font-medium tabular-nums text-muted-foreground/55">
+            <span className="absolute left-1.5 top-1 text-[9px] font-medium tabular-nums text-foreground">
               {cell + 1}
             </span>
             {classical ? (
@@ -156,7 +159,7 @@ function EntanglementGraph({ snapshot }: { snapshot: QuantumSnapshot }) {
               stroke="currentColor"
               strokeWidth={cyclic ? 3 : 2}
               strokeDasharray={cyclic ? undefined : "5 4"}
-              className={mark.player === "X" ? "text-primary" : "text-accent"}
+              className={playerColor(mark.player)}
             />
             <text
               x={labelX}
@@ -174,7 +177,7 @@ function EntanglementGraph({ snapshot }: { snapshot: QuantumSnapshot }) {
               x={labelX}
               y={labelY}
               textAnchor="middle"
-              className={mark.player === "X" ? "fill-primary" : "fill-accent"}
+              className={`fill-current ${playerColor(mark.player)}`}
               fontSize="11"
               fontWeight="600"
             >
@@ -263,7 +266,7 @@ function LessonReplay({ lesson }: { lesson: QuantumLesson }) {
                 className={[
                   "rounded px-2 py-1 font-mono text-[11px] transition-colors",
                   index === actionIndex + 1
-                    ? "bg-primary text-primary-foreground"
+                    ? "bg-blue-700 text-white dark:bg-blue-300 dark:text-slate-950"
                     : index > actionIndex
                       ? "bg-muted text-foreground"
                       : "text-muted-foreground hover:bg-muted",
@@ -334,7 +337,7 @@ export function QuantumTactics() {
             className={[
               "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
               candidate.id === lesson.id
-                ? "border-primary bg-primary text-primary-foreground"
+                ? "border-blue-700 bg-blue-700 text-white dark:border-blue-300 dark:bg-blue-300 dark:text-slate-950"
                 : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground",
             ].join(" ")}
           >
@@ -388,7 +391,7 @@ export function QuantumOpenings() {
           <p className="text-sm font-semibold text-foreground">
             Cells {pair[0] + 1} + {pair[1] + 1}
           </p>
-          <p className={`mt-1 text-sm font-medium ${oppositeCorners ? "text-primary" : "text-muted-foreground"}`}>
+          <p className={`mt-1 text-sm font-medium ${oppositeCorners ? playerColor("X") : "text-muted-foreground"}`}>
             {oppositeCorners ? "X can force a win" : "Draw with perfect play"}
           </p>
           <p className="mt-1 text-xs text-muted-foreground">

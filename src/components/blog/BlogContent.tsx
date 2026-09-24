@@ -42,7 +42,7 @@ function inline(text: string): ReactNode[] {
       return (
         <code
           key={i}
-          className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground"
+          className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground [overflow-wrap:anywhere]"
         >
           {part.slice(1, -1)}
         </code>
