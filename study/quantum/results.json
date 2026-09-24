@@ -1,0 +1,723 @@
+{
+  "seed": 20260923,
+  "games": 20000,
+  "winners": {
+    "X": 11639,
+    "O": 5769,
+    "draw": 2592
+  },
+  "lengths": {
+    "5": 178,
+    "6": 623,
+    "7": 2271,
+    "8": 4522,
+    "9": 12406
+  },
+  "collapses": 36920,
+  "tieBreaks": 3359,
+  "validatedCollapses": 10000,
+  "maxDecisions": 13,
+  "examples": {
+    "chooseWinner": {
+      "history": [
+        [
+          3,
+          7
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "state": {
+        "collapsed": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "spooky": [
+          {
+            "id": 1,
+            "player": "X",
+            "cells": [
+              3,
+              7
+            ]
+          },
+          {
+            "id": 2,
+            "player": "O",
+            "cells": [
+              1,
+              6
+            ]
+          },
+          {
+            "id": 3,
+            "player": "X",
+            "cells": [
+              0,
+              7
+            ]
+          },
+          {
+            "id": 4,
+            "player": "O",
+            "cells": [
+              2,
+              6
+            ]
+          },
+          {
+            "id": 5,
+            "player": "X",
+            "cells": [
+              3,
+              6
+            ]
+          },
+          {
+            "id": 6,
+            "player": "O",
+            "cells": [
+              0,
+              7
+            ]
+          }
+        ],
+        "currentPlayer": "X",
+        "moveNumber": 6,
+        "phase": "choosingCollapse",
+        "pending": {
+          "chooser": "X",
+          "componentCells": [
+            0,
+            7,
+            3,
+            6,
+            1,
+            2
+          ],
+          "cyclicEdgeIds": [
+            3,
+            6
+          ],
+          "options": [
+            {
+              "assignment": {
+                "0": {
+                  "player": "O",
+                  "subscript": 6
+                },
+                "1": {
+                  "player": "O",
+                  "subscript": 2
+                },
+                "2": {
+                  "player": "O",
+                  "subscript": 4
+                },
+                "3": {
+                  "player": "X",
+                  "subscript": 1
+                },
+                "6": {
+                  "player": "X",
+                  "subscript": 5
+                },
+                "7": {
+                  "player": "X",
+                  "subscript": 3
+                }
+              }
+            },
+            {
+              "assignment": {
+                "0": {
+                  "player": "X",
+                  "subscript": 3
+                },
+                "1": {
+                  "player": "O",
+                  "subscript": 2
+                },
+                "2": {
+                  "player": "O",
+                  "subscript": 4
+                },
+                "3": {
+                  "player": "X",
+                  "subscript": 1
+                },
+                "6": {
+                  "player": "X",
+                  "subscript": 5
+                },
+                "7": {
+                  "player": "O",
+                  "subscript": 6
+                }
+              }
+            }
+          ]
+        },
+        "winner": null,
+        "winLine": null,
+        "winByTieBreak": false
+      },
+      "winners": [
+        "O",
+        "X"
+      ]
+    },
+    "branchWin": {
+      "history": [
+        [
+          2,
+          4
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "state": {
+        "collapsed": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "spooky": [
+          {
+            "id": 1,
+            "player": "X",
+            "cells": [
+              2,
+              4
+            ]
+          },
+          {
+            "id": 2,
+            "player": "O",
+            "cells": [
+              6,
+              8
+            ]
+          },
+          {
+            "id": 3,
+            "player": "X",
+            "cells": [
+              4,
+              6
+            ]
+          },
+          {
+            "id": 4,
+            "player": "O",
+            "cells": [
+              3,
+              6
+            ]
+          },
+          {
+            "id": 5,
+            "player": "X",
+            "cells": [
+              4,
+              6
+            ]
+          }
+        ],
+        "currentPlayer": "O",
+        "moveNumber": 5,
+        "phase": "choosingCollapse",
+        "pending": {
+          "chooser": "O",
+          "componentCells": [
+            4,
+            2,
+            6,
+            8,
+            3
+          ],
+          "cyclicEdgeIds": [
+            3,
+            5
+          ],
+          "options": [
+            {
+              "assignment": {
+                "2": {
+                  "player": "X",
+                  "subscript": 1
+                },
+                "3": {
+                  "player": "O",
+                  "subscript": 4
+                },
+                "4": {
+                  "player": "X",
+                  "subscript": 5
+                },
+                "6": {
+                  "player": "X",
+                  "subscript": 3
+                },
+                "8": {
+                  "player": "O",
+                  "subscript": 2
+                }
+              }
+            },
+            {
+              "assignment": {
+                "2": {
+                  "player": "X",
+                  "subscript": 1
+                },
+                "3": {
+                  "player": "O",
+                  "subscript": 4
+                },
+                "4": {
+                  "player": "X",
+                  "subscript": 3
+                },
+                "6": {
+                  "player": "X",
+                  "subscript": 5
+                },
+                "8": {
+                  "player": "O",
+                  "subscript": 2
+                }
+              }
+            }
+          ]
+        },
+        "winner": null,
+        "winLine": null,
+        "winByTieBreak": false
+      },
+      "winners": [
+        "X",
+        "X"
+      ],
+      "branchCells": [
+        2,
+        8,
+        3
+      ]
+    },
+    "quietChoice": {
+      "history": [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "state": {
+        "collapsed": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "spooky": [
+          {
+            "id": 1,
+            "player": "X",
+            "cells": [
+              0,
+              3
+            ]
+          },
+          {
+            "id": 2,
+            "player": "O",
+            "cells": [
+              4,
+              6
+            ]
+          },
+          {
+            "id": 3,
+            "player": "X",
+            "cells": [
+              2,
+              8
+            ]
+          },
+          {
+            "id": 4,
+            "player": "O",
+            "cells": [
+              3,
+              4
+            ]
+          },
+          {
+            "id": 5,
+            "player": "X",
+            "cells": [
+              1,
+              6
+            ]
+          },
+          {
+            "id": 6,
+            "player": "O",
+            "cells": [
+              0,
+              6
+            ]
+          }
+        ],
+        "currentPlayer": "X",
+        "moveNumber": 6,
+        "phase": "choosingCollapse",
+        "pending": {
+          "chooser": "X",
+          "componentCells": [
+            0,
+            3,
+            6,
+            4,
+            1
+          ],
+          "cyclicEdgeIds": [
+            1,
+            4,
+            2,
+            6
+          ],
+          "options": [
+            {
+              "assignment": {
+                "0": {
+                  "player": "O",
+                  "subscript": 6
+                },
+                "1": {
+                  "player": "X",
+                  "subscript": 5
+                },
+                "3": {
+                  "player": "X",
+                  "subscript": 1
+                },
+                "4": {
+                  "player": "O",
+                  "subscript": 4
+                },
+                "6": {
+                  "player": "O",
+                  "subscript": 2
+                }
+              }
+            },
+            {
+              "assignment": {
+                "0": {
+                  "player": "X",
+                  "subscript": 1
+                },
+                "1": {
+                  "player": "X",
+                  "subscript": 5
+                },
+                "3": {
+                  "player": "O",
+                  "subscript": 4
+                },
+                "4": {
+                  "player": "O",
+                  "subscript": 2
+                },
+                "6": {
+                  "player": "O",
+                  "subscript": 6
+                }
+              }
+            }
+          ]
+        },
+        "winner": null,
+        "winLine": null,
+        "winByTieBreak": false
+      },
+      "values": [
+        0,
+        1
+      ]
+    },
+    "oTieBreak": {
+      "history": [
+        [
+          2,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "state": {
+        "collapsed": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "spooky": [
+          {
+            "id": 1,
+            "player": "X",
+            "cells": [
+              2,
+              5
+            ]
+          },
+          {
+            "id": 2,
+            "player": "O",
+            "cells": [
+              1,
+              5
+            ]
+          },
+          {
+            "id": 3,
+            "player": "X",
+            "cells": [
+              6,
+              8
+            ]
+          },
+          {
+            "id": 4,
+            "player": "O",
+            "cells": [
+              4,
+              5
+            ]
+          },
+          {
+            "id": 5,
+            "player": "X",
+            "cells": [
+              2,
+              8
+            ]
+          },
+          {
+            "id": 6,
+            "player": "O",
+            "cells": [
+              4,
+              7
+            ]
+          },
+          {
+            "id": 7,
+            "player": "X",
+            "cells": [
+              2,
+              6
+            ]
+          }
+        ],
+        "currentPlayer": "O",
+        "moveNumber": 7,
+        "phase": "choosingCollapse",
+        "pending": {
+          "chooser": "O",
+          "componentCells": [
+            2,
+            5,
+            8,
+            6,
+            1,
+            4,
+            7
+          ],
+          "cyclicEdgeIds": [
+            5,
+            3,
+            7
+          ],
+          "options": [
+            {
+              "assignment": {
+                "1": {
+                  "player": "O",
+                  "subscript": 2
+                },
+                "2": {
+                  "player": "X",
+                  "subscript": 7
+                },
+                "4": {
+                  "player": "O",
+                  "subscript": 4
+                },
+                "5": {
+                  "player": "X",
+                  "subscript": 1
+                },
+                "6": {
+                  "player": "X",
+                  "subscript": 3
+                },
+                "7": {
+                  "player": "O",
+                  "subscript": 6
+                },
+                "8": {
+                  "player": "X",
+                  "subscript": 5
+                }
+              }
+            },
+            {
+              "assignment": {
+                "1": {
+                  "player": "O",
+                  "subscript": 2
+                },
+                "2": {
+                  "player": "X",
+                  "subscript": 5
+                },
+                "4": {
+                  "player": "O",
+                  "subscript": 4
+                },
+                "5": {
+                  "player": "X",
+                  "subscript": 1
+                },
+                "6": {
+                  "player": "X",
+                  "subscript": 7
+                },
+                "7": {
+                  "player": "O",
+                  "subscript": 6
+                },
+                "8": {
+                  "player": "X",
+                  "subscript": 3
+                }
+              }
+            }
+          ]
+        },
+        "winner": null,
+        "winLine": null,
+        "winByTieBreak": false
+      },
+      "winners": [
+        "O",
+        "X"
+      ]
+    }
+  },
+  "lateChoices": {
+    "states": 500,
+    "differentValues": 195,
+    "winVersusLoss": 107
+  },
+  "exactNodes": 47615
+}

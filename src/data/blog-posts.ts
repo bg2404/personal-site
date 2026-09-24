@@ -1,3 +1,5 @@
+import { quantumPost } from './quantum-post';
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -9,6 +11,7 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  quantumPost,
   {
     slug: "solving-infinite-tic-tac-toe",
     title: "I Solved Infinite Tic-Tac-Toe. The Winning Opening Is the One Nobody Plays.",

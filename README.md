@@ -37,9 +37,24 @@ Each string in the array is one block:
 Inline: `**bold**`, `*italic*`, `` `code` `` and `[links](/path)`. Internal
 links go through the router; external ones open in a new tab.
 
-Figures are registered in the `FIGURES` map at the bottom of
-[`TicTacToeFigures.tsx`](src/components/blog/TicTacToeFigures.tsx), keyed by the
+Figures are registered in the `FIGURES` and `QUANTUM_FIGURES` maps in
+[`TicTacToeFigures.tsx`](src/components/blog/TicTacToeFigures.tsx) and
+[`QuantumFigures.tsx`](src/components/blog/QuantumFigures.tsx), keyed by the
 name used after `:::`. An unknown name renders nothing rather than throwing.
+
+The Quantum article lives in
+[`quantum-post.ts`](src/data/quantum-post.ts), imported into the main post list.
+Its [study directory](study/quantum/README.md) contains independent C++ and
+TypeScript exact solvers, deterministic experiments, and transition validation.
+The article's rules snapshot is pinned to game commit
+`d3efc1679f769e0528cfd2083653f69b50f0c033`; changing the game does not silently
+change the article. After changing study files, regenerate its public downloads:
+
+```sh
+python3 study/quantum/package.py
+```
+
+Links under `/research/` use normal file navigation instead of the SPA router.
 
 ## The tic-tac-toe playground
 
