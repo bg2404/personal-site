@@ -14,6 +14,14 @@
       "destination": "https://infinite-tic-tac-toe-alpha.vercel.app/tic-tac-toe/:path+"
     },
     {
+      "source": "/unramble",
+      "destination": "https://unramble-theta.vercel.app/unramble"
+    },
+    {
+      "source": "/unramble/(.*)",
+      "destination": "https://unramble-theta.vercel.app/unramble/$1"
+    },
+    {
       "source": "/:path*",
       "destination": "/index.html"
     }
