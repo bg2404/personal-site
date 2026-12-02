@@ -1,4 +1,4 @@
-# furiouslad23.com
+# personal-site
 
 Personal site and blog — a single-page React app: résumé sections on the
 landing page and a blog at `/blog`, including posts that carry interactive
