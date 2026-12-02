@@ -12,7 +12,7 @@ export const quantumPost: BlogPost = {
     'You put the same mark in two squares. Other moves become entangled with it. Eventually somebody closes a loop, and an entire connected part of the board becomes definite. The catch is that **the player who did not close the loop chooses how it collapses**. Then that player makes the next move.',
     'The opening verdict is precise: **only opposite corners force a win for X**. Yet O can answer with a centre–edge pair and leave X just **one winning reply out of 36**. I reproduced the result with two exact solvers, then studied the positions that make preserving that advantage difficult.',
     '> The winning question is not “Can this become my line?” It is “What can my opponent force this to become?” A strong move survives the answer.',
-    'This is a guide to the exact game in [my playground](https://furiouslad23.com/tic-tac-toe): select **Quantum**. The examples below are replayed through a pinned copy of the actual rules engine. I independently reproduced the opening classification, and the published solution is credited separately.',
+    'This is a guide to the exact game in [my playground](/tic-tac-toe): select **Quantum**. The examples below are replayed through a pinned copy of the actual rules engine. I independently reproduced the opening classification, and the published solution is credited separately.',
 
     'If you know the rules, jump to [the solved opening](#the-opening-opposite-corners-win), [winning positions](#five-positions-that-teach-you-how-to-win), [the decision procedure](#a-practical-decision-procedure), or [the search algorithm](#how-to-search-this-game-correctly).',
     '## The rules that change everything',
@@ -130,6 +130,6 @@ export const quantumPost: BlogPost = {
     'Ishizeki and Matsuura established the opening result; this study reproduces it for the pinned app rules. The nine-placement argument is a structural proof. The tactical and reply values come from complete terminal searches. The frequency tables come from a seeded sample. These are different kinds of evidence, and each has an explicit reproduction path.',
     '## What to remember at the board',
     'Open opposite corners as X. Count distinct moves rather than visible spooky copies. Follow every branch of the component before closing a loop. Compare both collapsed boards, including simultaneous-line tags and the chooser’s next placement. In the endgame, calculate to the finish.',
-    'The most satisfying wins are the ones where your opponent still gets a choice, but every choice leaves the line you need. [Try Quantum mode](https://furiouslad23.com/tic-tac-toe), and make both outcomes work for you.',
+    'The most satisfying wins are the ones where your opponent still gets a choice, but every choice leaves the line you need. [Try Quantum mode](/tic-tac-toe), and make both outcomes work for you.',
   ],
 };
