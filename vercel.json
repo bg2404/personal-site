@@ -18,12 +18,8 @@
       "destination": "https://unramble-theta.vercel.app/unramble"
     },
     {
-      "source": "/unramble/",
-      "destination": "https://unramble-theta.vercel.app/unramble/"
-    },
-    {
-      "source": "/unramble/:path+",
-      "destination": "https://unramble-theta.vercel.app/unramble/:path+"
+      "source": "/unramble/(.*)",
+      "destination": "https://unramble-theta.vercel.app/unramble/$1"
     },
     {
       "source": "/:path*",
