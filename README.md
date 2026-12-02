@@ -55,6 +55,8 @@ python3 study/quantum/package.py
 ```
 
 Links under `/research/` use normal file navigation instead of the SPA router.
+Link the playground as `/tic-tac-toe`, never with a domain: it opens in a new
+tab on whichever domain the reader is on.
 
 ## The tic-tac-toe playground
 
@@ -94,6 +96,11 @@ Deployed on Vercel; pushing to `main` ships. [`vercel.json`](vercel.json) holds
 the SPA fallback and the rewrite that proxies `/tic-tac-toe` to the game's own
 Vercel project — that path is served from a different repository, so changing
 it means changing both.
+
+The same deployment is served on `bhaskergoel.com` and `furiouslad23.com`; both
+are production domains of the Vercel project. Links are root-relative and
+[`CanonicalLink`](src/components/CanonicalLink.tsx) sets the canonical tag from
+the page's own address, so no page names either domain.
 
 This project was scaffolded with Lovable, and `lovable-tagger` still runs in
 development builds (see [`vite.config.ts`](vite.config.ts)).

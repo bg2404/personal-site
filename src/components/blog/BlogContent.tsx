@@ -52,8 +52,11 @@ function inline(text: string): ReactNode[] {
     if (link) {
       const [, text, href] = link;
       const cls = "text-primary underline underline-offset-2 hover:no-underline";
+      // vercel.json rewrites this path to a separate deployment, so the router
+      // must not take it.
+      const playground = /^\/tic-tac-toe(\/|$)/.test(href);
       // Internal paths go through the router so they don't reload the app.
-      if (href.startsWith("/") && !href.startsWith("/research/")) {
+      if (href.startsWith("/") && !href.startsWith("/research/") && !playground) {
         return (
           <Link key={i} to={href} className={cls}>
             {text}
@@ -65,7 +68,7 @@ function inline(text: string): ReactNode[] {
           key={i}
           href={href}
           className={cls}
-          {...(/^https?:/.test(href) ? { target: "_blank", rel: "noreferrer" } : {})}
+          {...(playground || /^https?:/.test(href) ? { target: "_blank", rel: "noreferrer" } : {})}
         >
           {text}
         </a>
