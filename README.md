@@ -93,9 +93,9 @@ Two things to know before changing the playground:
 ## Deployment
 
 Deployed on Vercel; pushing to `main` ships. [`vercel.json`](vercel.json) holds
-the SPA fallback and the rewrite that proxies `/tic-tac-toe` to the game's own
-Vercel project — that path is served from a different repository, so changing
-it means changing both.
+the SPA fallback and the rewrites that proxy `/tic-tac-toe` and `/unramble` to
+their own Vercel projects — each path is served from a different repository, so
+changing one means changing both ends.
 
 The same deployment is served on `bhaskergoel.com` and `furiouslad23.com`; both
 are production domains of the Vercel project. Links are root-relative and
