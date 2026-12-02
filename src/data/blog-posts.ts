@@ -21,7 +21,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "6 min read",
     tags: ["Game Theory", "Algorithms", "Tic-Tac-Toe", "Search"],
     content: [
-      "[Infinite Tic-Tac-Toe](https://bhaskergoel.com/tic-tac-toe) changes one rule: each player keeps only **three marks**. Place a fourth and your oldest vanishes — before the win is checked, so a line completed through the disappearing mark doesn\'t count.",
+      "[Infinite Tic-Tac-Toe](https://furiouslad23.com/tic-tac-toe) changes one rule: each player keeps only **three marks**. Place a fourth and your oldest vanishes — before the win is checked, so a line completed through the disappearing mark doesn\'t count.",
       "The board therefore never fills. Nobody can be squeezed into a draw, and games just keep going. I solved it exactly, and the answers were not what I expected.",
       "> The edge is the only winning opening. The centre — the strongest move in ordinary tic-tac-toe — merely draws. And because every draw here is an infinite cycle rather than a full board, one extra ply of search can make a searcher play *worse*.",
       "## Why you cannot minimax it",
@@ -59,7 +59,7 @@ export const blogPosts: BlogPost[] = [
       "## Method",
       "Everything lives in the [study directory](https://github.com/bg2404/infinite-tic-tac-toe/tree/main/study); each script runs standalone with `npx tsx study/<name>.ts`. The [solver](https://github.com/bg2404/infinite-tic-tac-toe/blob/main/study/tablebase.ts) is there, and the depth curves come from [depth-study.ts](https://github.com/bg2404/infinite-tic-tac-toe/blob/main/study/depth-study.ts) and [horizon.ts](https://github.com/bg2404/infinite-tic-tac-toe/blob/main/study/horizon.ts).",
       "Two checks matter, because a study of the wrong rules is worthless. [validate.ts](https://github.com/bg2404/infinite-tic-tac-toe/blob/main/study/validate.ts) cross-checks the solver against the game\'s own [rules engine](https://github.com/bg2404/infinite-tic-tac-toe/blob/main/src/utils/engine.ts) over 369,801 moves. And rather than trusting the retrograde implementation, [verify-solution.ts](https://github.com/bg2404/infinite-tic-tac-toe/blob/main/study/verify-solution.ts) checks its *output* against the invariants that define a correct solution — the interesting one being that every drawn position can move to another drawn position, which holds for all 13,193 at once and so proves both players really can keep the game going forever.",
-      "If you want to try beating the theory yourself, the game is [here](https://bhaskergoel.com/tic-tac-toe). Open on an edge.",
+      "If you want to try beating the theory yourself, the game is [here](https://furiouslad23.com/tic-tac-toe). Open on an edge.",
     ],
   },
   {
