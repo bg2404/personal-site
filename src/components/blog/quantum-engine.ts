@@ -1,4 +1,4 @@
-/** Rules snapshot from bg2404/infinite-tic-tac-toe at d3efc1679f769e0528cfd2083653f69b50f0c033.
+/** Rules snapshot from bg2404/tic-tac-toe at d3efc1679f769e0528cfd2083653f69b50f0c033.
  * Only dependency declarations are adapted; verify with study/quantum/validate-source.ts.
  * Keep this pinned so the article's replays and conclusions remain reproducible.
  */
