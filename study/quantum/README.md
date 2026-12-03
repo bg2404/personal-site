@@ -113,7 +113,7 @@ Omit `--check` only when deliberately regenerating `results.json`. To compare
 the pinned body against a local copy of the original production source:
 
 ```sh
-npx --yes tsx study/quantum/validate-source.ts ../infinite-tic-tac-toe/src/utils/quantum.ts
+npx --yes tsx study/quantum/validate-source.ts ../tic-tac-toe/src/utils/quantum.ts
 ```
 
 The 20,000-game experiment uses a 32-bit LCG seeded with 20260923, uniform legal
