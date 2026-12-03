@@ -1,6 +1,6 @@
 # Quantum Tic-Tac-Toe: reproducible study
 
-Rules: `bg2404/infinite-tic-tac-toe` at
+Rules: `bg2404/tic-tac-toe` at
 `d3efc1679f769e0528cfd2083653f69b50f0c033`. The website's
 `src/components/blog/quantum-engine.ts` preserves the production transition body
 byte for byte; only dependency declarations are inlined. The article lives at
@@ -113,7 +113,7 @@ Omit `--check` only when deliberately regenerating `results.json`. To compare
 the pinned body against a local copy of the original production source:
 
 ```sh
-npx --yes tsx study/quantum/validate-source.ts ../infinite-tic-tac-toe/src/utils/quantum.ts
+npx --yes tsx study/quantum/validate-source.ts ../tic-tac-toe/src/utils/quantum.ts
 ```
 
 The 20,000-game experiment uses a 32-bit LCG seeded with 20260923, uniform legal

@@ -4,7 +4,7 @@ import { annotateMoves, bestMove, solve, verdictOf } from "@/components/blog/ttt
 
 /**
  * Guards the browser solver against the numbers reported by the study
- * (github.com/bg2404/infinite-tic-tac-toe → study/). If the port ever drifts
+ * (github.com/bg2404/tic-tac-toe → study/). If the port ever drifts
  * from the write-up, these fail.
  */
 

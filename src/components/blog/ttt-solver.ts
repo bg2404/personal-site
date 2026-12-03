@@ -1,6 +1,6 @@
 /**
  * Browser port of the study's exact solver
- * (github.com/bg2404/infinite-tic-tac-toe → study/tablebase.ts).
+ * (github.com/bg2404/tic-tac-toe → study/tablebase.ts).
  *
  * The playground runs the real retrograde analysis rather than shipping a
  * precomputed table, so what you see here cannot drift from what the study

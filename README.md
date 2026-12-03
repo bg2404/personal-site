@@ -62,7 +62,7 @@ tab on whichever domain the reader is on.
 
 [`TicTacToeLab.tsx`](src/components/blog/TicTacToeLab.tsx) is a playground over
 a complete solution of the vanishing-mark tic-tac-toe variant from
-[bg2404/infinite-tic-tac-toe](https://github.com/bg2404/infinite-tic-tac-toe).
+[bg2404/tic-tac-toe](https://github.com/bg2404/tic-tac-toe).
 Every legal move is labelled with its exact value — a forced win in *n* plies,
 a forced loss, or an infinite game. It is embedded in the solving-infinite
 post as the `:::ttt-lab` figure; there is no standalone route for it.
